@@ -1,6 +1,3 @@
-Flask
-sklearn
-pandas
-numpy
-matplotlib
-gunicorn
+# Kept for platforms that expect a requirements file (e.g. Heroku/Render).
+# The source of truth is pyproject.toml.
+.
