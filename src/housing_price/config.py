@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-
 # Paths are relative to the working directory so they behave the same for
 # editable installs, wheels and containers.
 MODEL_PATH = Path(os.getenv("MODEL_PATH", "models/model.joblib"))
