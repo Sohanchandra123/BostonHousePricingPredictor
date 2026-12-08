@@ -26,7 +26,8 @@ def load_dataset(cache: str | Path | None = None) -> tuple[pd.DataFrame, pd.Seri
         from sklearn.datasets import fetch_openml
 
         logger.info("Fetching Boston housing data from OpenML")
-        frame = fetch_openml(name="boston", version=1, as_frame=True, parser="auto").frame
+        # The liac-arff parser avoids a pandas-parser incompatibility with pandas 3.
+        frame = fetch_openml(name="boston", version=1, as_frame=True, parser="liac-arff").frame
         if cache_path:
             cache_path.parent.mkdir(parents=True, exist_ok=True)
             frame.to_csv(cache_path, index=False)
