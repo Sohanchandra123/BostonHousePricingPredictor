@@ -5,10 +5,11 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
 
-MODEL_PATH = Path(os.getenv("MODEL_PATH", ROOT / "models" / "model.joblib"))
-METRICS_PATH = Path(os.getenv("METRICS_PATH", ROOT / "models" / "metrics.json"))
+# Paths are relative to the working directory so they behave the same for
+# editable installs, wheels and containers.
+MODEL_PATH = Path(os.getenv("MODEL_PATH", "models/model.joblib"))
+METRICS_PATH = MODEL_PATH.with_name("metrics.json")
 RANDOM_STATE = int(os.getenv("RANDOM_STATE", "42"))
 TEST_SIZE = float(os.getenv("TEST_SIZE", "0.2"))
 
